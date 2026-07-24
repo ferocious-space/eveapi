@@ -1764,6 +1764,38 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 		}
 		return value, nil
 
+	case "CorporationGoalNameChange":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(*n.Type, n.Text)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(CorporationGoalNameChange)
+		err = yaml.Unmarshal([]byte(n.Text), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "CorporationLeft":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(*n.Type, n.Text)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(CorporationLeft)
+		err = yaml.Unmarshal([]byte(n.Text), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
 	case "DistrictAttacked":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
@@ -2475,6 +2507,10 @@ type CorporationGoalClosed interface{}
 type CorporationGoalCompleted interface{}
 
 type CorporationGoalCreated interface{}
+
+type CorporationGoalNameChange interface{}
+
+type CorporationLeft interface{}
 
 type DistrictAttacked interface{}
 

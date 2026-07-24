@@ -1,5 +1,8 @@
 all: Setup Downloads Generate
 
+update:
+	go get -v -u ./...
+
 Setup:
 	go get -d github.com/go-swagger/go-swagger/cmd/swagger
 	go install github.com/go-swagger/go-swagger/cmd/swagger

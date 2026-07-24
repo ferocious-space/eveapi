@@ -20,7 +20,9 @@
 package main
 
 import (
+	"bytes"
 	"go/ast"
+	"go/format"
 	"go/parser"
 	"go/token"
 	"log"
@@ -111,24 +113,22 @@ func (s *{{$agr.Struct}}) Get{{$agr.Field}}() time.Time {
 	}
 	var p Parsed
 	for _, d := range f.Decls {
-		switch d.(type) {
+		switch genDecl := d.(type) {
 		case *ast.GenDecl:
-			typeDecl := d.(*ast.GenDecl)
-			for _, s := range typeDecl.Specs {
-				switch s.(type) {
+			for _, s := range genDecl.Specs {
+				switch typeSpec := s.(type) {
 				case *ast.TypeSpec:
-					structDecl := s.(*ast.TypeSpec).Name.Name
+					structDecl := typeSpec.Name.Name
 					p.Structs = append(p.Structs, structDecl)
-					switch s.(*ast.TypeSpec).Type.(type) {
+					switch structType := typeSpec.Type.(type) {
 					case *ast.StructType:
-						fields := s.(*ast.TypeSpec).Type.(*ast.StructType).Fields.List
-						for _, f := range fields {
-							if strings.Contains(f.Names[0].Name, "Time") {
+						for _, field := range structType.Fields.List {
+							if strings.Contains(field.Names[0].Name, "Time") {
 								p.Times = append(
 									p.Times, struct {
 										Struct string
 										Field  string
-									}{Struct: structDecl, Field: f.Names[0].Name},
+									}{Struct: structDecl, Field: field.Names[0].Name},
 								)
 							}
 						}
@@ -181,7 +181,15 @@ func (s *{{$agr.Struct}}) Get{{$agr.Field}}() time.Time {
 			}
 		}
 	}
-
-	_ = tmpl.Execute(fi, p)
+	wr := new(bytes.Buffer)
+	_ = tmpl.Execute(wr, p)
+	fmted, err := format.Source(wr.Bytes())
+	if err != nil {
+		return
+	}
+	if _, err = fi.Write(fmted); err != nil {
+		return
+	}
+	fi.Close()
 	sdegen()
 }

@@ -44,7 +44,7 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 		key, _ := jenGenerator(ref.Key(), typeName, depth+1)
 		if isStruct {
 			if isEmpty {
-				t.Add(Map(key).Interface())
+				t.Add(Map(key).Struct())
 			} else {
 				if isTimeStruct {
 					t.Add(Map(key).Qual("time", "Time"))
@@ -72,7 +72,6 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 			}
 			t.Add(Map(key).Add(elem))
 		}
-
 	case reflect.Slice:
 		field := ref.Elem()
 		isStruct := false
@@ -104,7 +103,13 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 		}
 		if isStruct {
 			if isEmpty {
-				t.Index().Interface()
+				//t.Index().Struct()
+				if isPtr {
+					t.Index().Op("*").Id(singularName)
+				} else {
+					t.Index().Id(singularName)
+				}
+				extra[singularName] = elem
 			} else {
 				if isTimeStruct {
 					t.Qual("time", "Time")
@@ -141,10 +146,9 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 	case reflect.Struct:
 		fields := make([]Code, 0)
 		if ref.NumField() == 0 {
-			t.Add(Interface())
+			t.Add(Struct())
 		} else {
 			for i := 0; i < ref.NumField(); i++ {
-
 				field := ref.Field(i)
 				fieldName := field.Name
 				singularName := inflect.Singularize(typeName) + fieldName
@@ -197,7 +201,13 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 
 				if isStruct {
 					if isEmpty {
-						fields = append(fields, Id(fieldName).Add(Interface()).Tag(tags))
+						//fields = append(fields, Id(fieldName).Add(Struct()).Tag(tags))
+						if isPtr {
+							fields = append(fields, Id(fieldName).Op("*").Id(singularName).Tag(tags))
+						} else {
+							fields = append(fields, Id(fieldName).Id(singularName).Tag(tags))
+						}
+						extra[singularName] = Empty().Add(elem)
 					} else {
 						if isTimeStruct {
 							fields = append(fields, Id(fieldName).Add(Qual("time", "Time")).Tag(tags))

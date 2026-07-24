@@ -37,7 +37,6 @@ func JSONtoYAML(filePath string) (*yaml.Node, error) {
 	}
 	return &node, nil
 }
-
 func JSONtoYAMLString(jsonString string) (*yaml.Node, error) {
 	var obj interface{}
 	var node yaml.Node
@@ -72,6 +71,7 @@ func GenerateType(p reflect.Type, typeName string, packagePath string, packageNa
 		pkg.Add(GenerateLoader(singularName + "Map"))
 		pkg.Add(GenerateMapGetter(singularName+"Map", singularName))
 	default:
+		pkg.Add(GenerateLoader(singularName))
 		pkg.Add(jen.Type().Id(singularName).Add(main))
 	}
 	tNames := []string{}
@@ -82,12 +82,14 @@ func GenerateType(p reflect.Type, typeName string, packagePath string, packageNa
 	for _, xType := range tNames {
 		pkg.Add(jen.Type().Id(xType).Add(extra[xType]))
 	}
+	//for t, e := range extra {
+	//	pkg.Add(jen.Type().Id(t).Add(e))
+	//}
 	if err := pkg.Render(buffer); err != nil {
 		return nil, err
 	}
 	return buffer.Bytes(), nil
 }
-
 func GenerateLoader(typeName string) *jen.Statement {
 	return jen.Func().Params(jen.Id("x").Op("*").Id(typeName)).Id("Load").Params(jen.Id("path").String()).Error().Block(
 		jen.List(jen.Id("f"), jen.Err()).Op(":=").Qual("os", "Open").Call(jen.Id("path")),
@@ -98,7 +100,6 @@ func GenerateLoader(typeName string) *jen.Statement {
 		jen.Return(jen.Qual("gopkg.in/yaml.v3", "NewDecoder").Call(jen.Id("f"))).Dot("Decode").Call(jen.Id("x")),
 	)
 }
-
 func GenerateMapGetter(typeName, returnName string) *jen.Statement {
 	return jen.Func().Params(jen.Id("x").Id(typeName)).Id("Get").Params(jen.Id("ID").Int32()).Op("*").Id(returnName).Block(
 		jen.If(

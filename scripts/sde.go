@@ -29,7 +29,7 @@ func sdegen() {
 	defer close(errChannel)
 	waitChannel := make(chan struct{}, 1)
 	parallel := make(chan struct{}, 10)
-	if err := filepath.Walk(
+	if err = filepath.Walk(
 		"./testing", func(path string, info fs.FileInfo, err error) error {
 			if info.IsDir() {
 				return nil
@@ -106,8 +106,8 @@ func sdegen() {
 		wait.Wait()
 	}()
 	select {
-	case err := <-errChannel:
-		fmt.Println(err.Error())
+	case chanErr := <-errChannel:
+		fmt.Println(chanErr.Error())
 		return
 	case <-waitChannel:
 	}
@@ -115,7 +115,7 @@ func sdegen() {
 	if err != nil {
 		return
 	}
-	if err := os.WriteFile(
+	if err = os.WriteFile(
 		filepath.Join("./sde", "Regions.go"), regionType,
 		os.ModePerm,
 	); err != nil {
@@ -125,7 +125,7 @@ func sdegen() {
 	if err != nil {
 		return
 	}
-	if err := os.WriteFile(
+	if err = os.WriteFile(
 		filepath.Join("./sde", "Constellations.go"), constellationType,
 		os.ModePerm,
 	); err != nil {
@@ -135,7 +135,7 @@ func sdegen() {
 	if err != nil {
 		return
 	}
-	if err := os.WriteFile(
+	if err = os.WriteFile(
 		filepath.Join("./sde", "Solarsystems.go"), solarsystemType,
 		os.ModePerm,
 	); err != nil {

@@ -43,8 +43,16 @@ func ParseString(yamlString string) (reflect.Type, error) {
 	return ParseYAML(&ntf)
 }
 
+func YamlString(yamlString string) (*yaml.Node, error) {
+	var obj yaml.Node
+	if err := yaml.Unmarshal([]byte(yamlString), &obj); err != nil {
+		return nil, err
+	}
+	return &obj, nil
+}
+
 func ParseYAML(node *yaml.Node) (reflect.Type, error) {
-	return nodeWalk(node, 0, nil), nil
+	return nodeWalk(node, 0, nil, ""), nil
 }
 
 func ParseFile(yamlPath string) (reflect.Type, error) {
@@ -52,7 +60,7 @@ func ParseFile(yamlPath string) (reflect.Type, error) {
 	if err != nil {
 		return nil, err
 	}
-	return nodeWalk(&data, 0, nil), nil
+	return nodeWalk(&data, 0, nil, ""), nil
 }
 
 func DeepMergeList(types []reflect.Type) reflect.Type {
@@ -174,5 +182,6 @@ func deepMerge(src reflect.Type, dst reflect.Type) reflect.Type {
 	if source.Kind() == reflect.String {
 		return src
 	}
+
 	return src
 }
