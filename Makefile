@@ -3,6 +3,11 @@ all: Setup Downloads Generate
 update:
 	go get -v -u ./...
 
+# Reports whether the committed client and SDE types have fallen behind
+# upstream. Downloads only two small JSON documents; exits 1 on drift.
+check:
+	go run scripts/check.go
+
 Setup:
 	go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest
 	go mod tidy
