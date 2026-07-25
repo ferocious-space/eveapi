@@ -5,20 +5,26 @@ import (
 	"errors"
 	"fmt"
 	"github.com/davecgh/go-spew/spew"
-	"github.com/go-openapi/swag"
 	"gopkg.in/yaml.v3"
 	"strings"
 	"time"
 
-	"github.com/ferocious-space/eveapi/esi/character"
+	"github.com/ferocious-space/eveapi/esi"
 )
 
-func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyItems0) (interface{}, error) {
-	switch strings.TrimSpace(swag.StringValue(n.Type)) {
+func text(n *esi.CharactersCharacterIdNotificationsGetItem) string {
+	if n.Text == nil {
+		return ""
+	}
+	return *n.Text
+}
+
+func ParseNotification(n *esi.CharactersCharacterIdNotificationsGetItem) (interface{}, error) {
+	switch strings.TrimSpace(string(n.Type)) {
 
 	case "AcceptedAlly":
 		value := new(AcceptedAlly)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -27,7 +33,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AcceptedSurrender":
 		value := new(AcceptedSurrender)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -36,7 +42,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllMaintenanceBillMsg":
 		value := new(AllMaintenanceBillMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -45,7 +51,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllWarCorpJoinedAllianceMsg":
 		value := new(AllWarCorpJoinedAllianceMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -54,7 +60,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllWarDeclaredMsg":
 		value := new(AllWarDeclaredMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -63,7 +69,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllWarInvalidatedMsg":
 		value := new(AllWarInvalidatedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -72,7 +78,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllWarRetractedMsg":
 		value := new(AllWarRetractedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -81,7 +87,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllWarSurrenderMsg":
 		value := new(AllWarSurrenderMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -90,7 +96,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllianceCapitalChanged":
 		value := new(AllianceCapitalChanged)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -99,7 +105,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllyContractCancelled":
 		value := new(AllyContractCancelled)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -108,7 +114,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllyJoinedWarAggressorMsg":
 		value := new(AllyJoinedWarAggressorMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -117,7 +123,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllyJoinedWarAllyMsg":
 		value := new(AllyJoinedWarAllyMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -126,7 +132,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "AllyJoinedWarDefenderMsg":
 		value := new(AllyJoinedWarDefenderMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -135,7 +141,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BillOutOfMoneyMsg":
 		value := new(BillOutOfMoneyMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -144,7 +150,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BillPaidCorpAllMsg":
 		value := new(BillPaidCorpAllMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -153,7 +159,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BountyClaimMsg":
 		value := new(BountyClaimMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -162,7 +168,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BountyESSShared":
 		value := new(BountyESSShared)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -171,7 +177,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BountyESSTaken":
 		value := new(BountyESSTaken)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -180,7 +186,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BountyPlacedAlliance":
 		value := new(BountyPlacedAlliance)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -189,7 +195,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BountyPlacedChar":
 		value := new(BountyPlacedChar)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -198,7 +204,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BountyPlacedCorp":
 		value := new(BountyPlacedCorp)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -207,7 +213,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BountyYourBountyClaimed":
 		value := new(BountyYourBountyClaimed)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -216,7 +222,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "BuddyConnectContactAdd":
 		value := new(BuddyConnectContactAdd)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -225,7 +231,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CharAppAcceptMsg":
 		value := new(CharAppAcceptMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -234,7 +240,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CharAppRejectMsg":
 		value := new(CharAppRejectMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -243,7 +249,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CharAppWithdrawMsg":
 		value := new(CharAppWithdrawMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -252,7 +258,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CharLeftCorpMsg":
 		value := new(CharLeftCorpMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -261,7 +267,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CharMedalMsg":
 		value := new(CharMedalMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -270,7 +276,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CharTerminationMsg":
 		value := new(CharTerminationMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -279,7 +285,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CloneActivationMsg":
 		value := new(CloneActivationMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -288,7 +294,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CloneActivationMsg2":
 		value := new(CloneActivationMsg2)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -297,7 +303,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CloneMovedMsg":
 		value := new(CloneMovedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -306,7 +312,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CloneRevokedMsg2":
 		value := new(CloneRevokedMsg2)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -315,7 +321,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "ContactAdd":
 		value := new(ContactAdd)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -324,7 +330,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "ContactEdit":
 		value := new(ContactEdit)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -333,7 +339,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "ContainerPasswordMsg":
 		value := new(ContainerPasswordMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -342,7 +348,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpAllBillMsg":
 		value := new(CorpAllBillMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -351,7 +357,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpAppAcceptMsg":
 		value := new(CorpAppAcceptMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -360,7 +366,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpAppInvitedMsg":
 		value := new(CorpAppInvitedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -369,7 +375,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpAppNewMsg":
 		value := new(CorpAppNewMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -378,7 +384,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpAppRejectCustomMsg":
 		value := new(CorpAppRejectCustomMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -387,7 +393,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpAppRejectMsg":
 		value := new(CorpAppRejectMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -396,7 +402,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpDividendMsg":
 		value := new(CorpDividendMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -405,7 +411,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpFriendlyFireDisableTimerCompleted":
 		value := new(CorpFriendlyFireDisableTimerCompleted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -414,7 +420,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpFriendlyFireDisableTimerStarted":
 		value := new(CorpFriendlyFireDisableTimerStarted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -423,7 +429,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpFriendlyFireEnableTimerCompleted":
 		value := new(CorpFriendlyFireEnableTimerCompleted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -432,7 +438,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpFriendlyFireEnableTimerStarted":
 		value := new(CorpFriendlyFireEnableTimerStarted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -441,7 +447,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpKicked":
 		value := new(CorpKicked)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -450,7 +456,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpLiquidationMsg":
 		value := new(CorpLiquidationMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -459,7 +465,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpNewCEOMsg":
 		value := new(CorpNewCEOMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -468,7 +474,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpNewsMsg":
 		value := new(CorpNewsMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -477,7 +483,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpTaxChangeMsg":
 		value := new(CorpTaxChangeMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -486,7 +492,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpVoteMsg":
 		value := new(CorpVoteMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -495,7 +501,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpWarDeclaredMsg":
 		value := new(CorpWarDeclaredMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -504,7 +510,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpWarFightingLegalMsg":
 		value := new(CorpWarFightingLegalMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -513,7 +519,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpWarInvalidatedMsg":
 		value := new(CorpWarInvalidatedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -522,7 +528,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpWarRetractedMsg":
 		value := new(CorpWarRetractedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -531,7 +537,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CorpWarSurrenderMsg":
 		value := new(CorpWarSurrenderMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -540,7 +546,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "CustomsMsg":
 		value := new(CustomsMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -549,7 +555,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "DeclareWar":
 		value := new(DeclareWar)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -558,7 +564,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "EntosisCaptureStarted":
 		value := new(EntosisCaptureStarted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -567,7 +573,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FWAllianceWarningMsg":
 		value := new(FWAllianceWarningMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -576,7 +582,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FWCharRankGainMsg":
 		value := new(FWCharRankGainMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -585,7 +591,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FWCharRankLossMsg":
 		value := new(FWCharRankLossMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -594,7 +600,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FWCorpJoinMsg":
 		value := new(FWCorpJoinMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -603,7 +609,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FWCorpKickMsg":
 		value := new(FWCorpKickMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -612,7 +618,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FWCorpLeaveMsg":
 		value := new(FWCorpLeaveMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -621,7 +627,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FWCorpWarningMsg":
 		value := new(FWCorpWarningMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -630,7 +636,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarCorpJoinRequestMsg":
 		value := new(FacWarCorpJoinRequestMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -639,7 +645,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarCorpJoinWithdrawMsg":
 		value := new(FacWarCorpJoinWithdrawMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -648,7 +654,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarCorpLeaveRequestMsg":
 		value := new(FacWarCorpLeaveRequestMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -657,7 +663,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarCorpLeaveWithdrawMsg":
 		value := new(FacWarCorpLeaveWithdrawMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -666,7 +672,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarLPDisqualifiedEvent":
 		value := new(FacWarLPDisqualifiedEvent)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -675,7 +681,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarLPDisqualifiedKill":
 		value := new(FacWarLPDisqualifiedKill)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -684,7 +690,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarLPPayoutEvent":
 		value := new(FacWarLPPayoutEvent)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -693,7 +699,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "FacWarLPPayoutKill":
 		value := new(FacWarLPPayoutKill)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -702,7 +708,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "GameTimeAdded":
 		value := new(GameTimeAdded)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -711,7 +717,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "GameTimeReceived":
 		value := new(GameTimeReceived)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -720,7 +726,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "GameTimeSent":
 		value := new(GameTimeSent)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -729,7 +735,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "GiftReceived":
 		value := new(GiftReceived)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -738,7 +744,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "IncursionCompletedMsg":
 		value := new(IncursionCompletedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -747,7 +753,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "IndustryTeamAuctionLost":
 		value := new(IndustryTeamAuctionLost)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -756,7 +762,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "InsuranceExpirationMsg":
 		value := new(InsuranceExpirationMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -765,7 +771,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "InsuranceFirstShipMsg":
 		value := new(InsuranceFirstShipMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -774,7 +780,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "InsuranceInvalidatedMsg":
 		value := new(InsuranceInvalidatedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -783,7 +789,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "InsuranceIssuedMsg":
 		value := new(InsuranceIssuedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -792,7 +798,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "InsurancePayoutMsg":
 		value := new(InsurancePayoutMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -801,7 +807,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "JumpCloneDeletedMsg1":
 		value := new(JumpCloneDeletedMsg1)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -810,7 +816,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "JumpCloneDeletedMsg2":
 		value := new(JumpCloneDeletedMsg2)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -819,7 +825,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillReportFinalBlow":
 		value := new(KillReportFinalBlow)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -828,7 +834,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillReportVictim":
 		value := new(KillReportVictim)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -837,7 +843,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillRightAvailable":
 		value := new(KillRightAvailable)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -846,7 +852,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillRightAvailableOpen":
 		value := new(KillRightAvailableOpen)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -855,7 +861,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillRightEarned":
 		value := new(KillRightEarned)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -864,7 +870,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillRightUnavailable":
 		value := new(KillRightUnavailable)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -873,7 +879,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillRightUnavailableOpen":
 		value := new(KillRightUnavailableOpen)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -882,7 +888,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "KillRightUsed":
 		value := new(KillRightUsed)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -891,7 +897,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "LocateCharMsg":
 		value := new(LocateCharMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -900,7 +906,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MadeWarMutual":
 		value := new(MadeWarMutual)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -909,7 +915,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MercOfferedNegotiationMsg":
 		value := new(MercOfferedNegotiationMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -918,7 +924,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MissionOfferExpirationMsg":
 		value := new(MissionOfferExpirationMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -927,7 +933,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MoonminingAutomaticFracture":
 		value := new(MoonminingAutomaticFracture)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -936,7 +942,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MoonminingExtractionCancelled":
 		value := new(MoonminingExtractionCancelled)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -945,7 +951,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MoonminingExtractionFinished":
 		value := new(MoonminingExtractionFinished)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -954,7 +960,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MoonminingExtractionStarted":
 		value := new(MoonminingExtractionStarted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -963,7 +969,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MoonminingLaserFired":
 		value := new(MoonminingLaserFired)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -972,7 +978,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "NPCStandingsGained":
 		value := new(NPCStandingsGained)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -981,7 +987,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "NPCStandingsLost":
 		value := new(NPCStandingsLost)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -990,7 +996,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "OfferedSurrender":
 		value := new(OfferedSurrender)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -999,7 +1005,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "OfferedToAlly":
 		value := new(OfferedToAlly)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1008,7 +1014,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "OldLscMessages":
 		value := new(OldLscMessages)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1017,7 +1023,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "OperationFinished":
 		value := new(OperationFinished)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1026,7 +1032,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "OrbitalAttacked":
 		value := new(OrbitalAttacked)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1035,7 +1041,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "OrbitalReinforced":
 		value := new(OrbitalReinforced)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1044,7 +1050,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "OwnershipTransferred":
 		value := new(OwnershipTransferred)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1053,7 +1059,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "ReimbursementMsg":
 		value := new(ReimbursementMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1062,7 +1068,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "ResearchMissionAvailableMsg":
 		value := new(ResearchMissionAvailableMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1071,7 +1077,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "RetractsWar":
 		value := new(RetractsWar)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1080,7 +1086,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SeasonalChallengeCompleted":
 		value := new(SeasonalChallengeCompleted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1089,7 +1095,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovAllClaimAquiredMsg":
 		value := new(SovAllClaimAquiredMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1098,7 +1104,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovAllClaimLostMsg":
 		value := new(SovAllClaimLostMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1107,7 +1113,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovCommandNodeEventStarted":
 		value := new(SovCommandNodeEventStarted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1116,7 +1122,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovStationEnteredFreeport":
 		value := new(SovStationEnteredFreeport)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1125,7 +1131,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovStructureDestroyed":
 		value := new(SovStructureDestroyed)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1134,7 +1140,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovStructureReinforced":
 		value := new(SovStructureReinforced)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1143,7 +1149,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovStructureSelfDestructCancel":
 		value := new(SovStructureSelfDestructCancel)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1152,7 +1158,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovStructureSelfDestructFinished":
 		value := new(SovStructureSelfDestructFinished)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1161,7 +1167,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovStructureSelfDestructRequested":
 		value := new(SovStructureSelfDestructRequested)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1170,7 +1176,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovereigntyIHDamageMsg":
 		value := new(SovereigntyIHDamageMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1179,7 +1185,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovereigntySBUDamageMsg":
 		value := new(SovereigntySBUDamageMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1188,7 +1194,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "SovereigntyTCUDamageMsg":
 		value := new(SovereigntyTCUDamageMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1197,7 +1203,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StationServiceDisabled":
 		value := new(StationServiceDisabled)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1206,7 +1212,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StationServiceEnabled":
 		value := new(StationServiceEnabled)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1215,7 +1221,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureImpendingAbandonmentAssetsAtRisk":
 		value := new(StructureImpendingAbandonmentAssetsAtRisk)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1224,7 +1230,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureAnchoring":
 		value := new(StructureAnchoring)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1233,7 +1239,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureDestroyed":
 		value := new(StructureDestroyed)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1242,7 +1248,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureFuelAlert":
 		value := new(StructureFuelAlert)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1251,7 +1257,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureItemsDelivered":
 		value := new(StructureItemsDelivered)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1260,7 +1266,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureLostArmor":
 		value := new(StructureLostArmor)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1269,7 +1275,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureLostShields":
 		value := new(StructureLostShields)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1278,7 +1284,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureOnline":
 		value := new(StructureOnline)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1287,7 +1293,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureServicesOffline":
 		value := new(StructureServicesOffline)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1296,7 +1302,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureUnanchoring":
 		value := new(StructureUnanchoring)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1305,7 +1311,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureUnderAttack":
 		value := new(StructureUnderAttack)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1314,7 +1320,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureWentHighPower":
 		value := new(StructureWentHighPower)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1323,7 +1329,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureWentLowPower":
 		value := new(StructureWentLowPower)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1332,7 +1338,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructuresReinforcementChanged":
 		value := new(StructuresReinforcementChanged)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1341,7 +1347,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "TowerAlertMsg":
 		value := new(TowerAlertMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1350,7 +1356,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "TowerResourceAlertMsg":
 		value := new(TowerResourceAlertMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1359,7 +1365,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarAllyOfferDeclinedMsg":
 		value := new(WarAllyOfferDeclinedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1368,7 +1374,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarSurrenderDeclinedMsg":
 		value := new(WarSurrenderDeclinedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1377,7 +1383,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarSurrenderOfferMsg":
 		value := new(WarSurrenderOfferMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1386,7 +1392,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarInvalid":
 		value := new(WarInvalid)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1395,7 +1401,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarRetractedByConcord":
 		value := new(WarRetractedByConcord)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1404,7 +1410,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarHQRemovedFromSpace":
 		value := new(WarHQRemovedFromSpace)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1413,7 +1419,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "MercOfferRetractedMsg":
 		value := new(MercOfferRetractedMsg)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1422,7 +1428,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarDeclared":
 		value := new(WarDeclared)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1431,7 +1437,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarAdopted":
 		value := new(WarAdopted)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1440,7 +1446,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "WarInherited":
 		value := new(WarInherited)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1449,7 +1455,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "ExpertSystemExpired":
 		value := new(ExpertSystemExpired)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1458,7 +1464,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "StructureItemsMovedToSafety":
 		value := new(StructureItemsMovedToSafety)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1467,7 +1473,7 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 
 	case "InfrastructureHubBillAboutToExpire":
 		value := new(InfrastructureHubBillAboutToExpire)
-		err := yaml.Unmarshal([]byte(n.Text), &value)
+		err := yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1479,13 +1485,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "AgentRetiredTrigravian":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(AgentRetiredTrigravian)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1495,13 +1501,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "AllAnchoringMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(AllAnchoringMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1511,13 +1517,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "AllStrucInvulnerableMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(AllStrucInvulnerableMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1527,13 +1533,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "AllStructVulnerableMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(AllStructVulnerableMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1543,13 +1549,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "AllianceWarDeclaredV2":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(AllianceWarDeclaredV2)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1559,13 +1565,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "BattlePunishFriendlyFire":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(BattlePunishFriendlyFire)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1575,13 +1581,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CloneRevokedMsg1":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CloneRevokedMsg1)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1591,13 +1597,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CombatOperationFinished":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CombatOperationFinished)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1607,13 +1613,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "ContractRegionChangedToPochven":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(ContractRegionChangedToPochven)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1623,13 +1629,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorpBecameWarEligible":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorpBecameWarEligible)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1639,13 +1645,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorpNoLongerWarEligible":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorpNoLongerWarEligible)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1655,13 +1661,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorpOfficeExpirationMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorpOfficeExpirationMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1671,13 +1677,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorpStructLostMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorpStructLostMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1687,13 +1693,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorpVoteCEORevokedMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorpVoteCEORevokedMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1703,13 +1709,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorpWarDeclaredV2":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorpWarDeclaredV2)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1719,13 +1725,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorporationGoalClosed":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorporationGoalClosed)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1735,13 +1741,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorporationGoalCompleted":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorporationGoalCompleted)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1751,13 +1757,45 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorporationGoalCreated":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorporationGoalCreated)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "CorporationGoalExpired":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(CorporationGoalExpired)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "CorporationGoalLimitReached":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(CorporationGoalLimitReached)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1767,13 +1805,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorporationGoalNameChange":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorporationGoalNameChange)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1783,13 +1821,29 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "CorporationLeft":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(CorporationLeft)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "DailyItemRewardAutoClaimed":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(DailyItemRewardAutoClaimed)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1799,13 +1853,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "DistrictAttacked":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(DistrictAttacked)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1815,13 +1869,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "DustAppAcceptedMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(DustAppAcceptedMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1831,13 +1885,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "ESSMainBankLink":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(ESSMainBankLink)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1847,13 +1901,29 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "ExpertSystemExpiryImminent":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(ExpertSystemExpiryImminent)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FWAllianceKickCeoIndividualStandingWarning":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FWAllianceKickCeoIndividualStandingWarning)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1863,13 +1933,29 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "FWAllianceKickMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(FWAllianceKickMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FWAllianceKickedCeoIndividualStanding":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FWAllianceKickedCeoIndividualStanding)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1879,13 +1965,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "FWCharKickMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(FWCharKickMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1895,13 +1981,205 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "FWCharWarningMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(FWCharWarningMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FWCharacterKickFromCorpIndividualStandingWarning":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FWCharacterKickFromCorpIndividualStandingWarning)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FWCharacterKickedFromCorpIndividualStanding":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FWCharacterKickedFromCorpIndividualStanding)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FWCorporationKickCeoIndividualStandingWarning":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FWCorporationKickCeoIndividualStandingWarning)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FWCorporationKickedCeoIndividualStanding":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FWCorporationKickedCeoIndividualStanding)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FacWarDirectEnlistmentRevoked":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FacWarDirectEnlistmentRevoked)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FreelanceProjectACLDeleted":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FreelanceProjectACLDeleted)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FreelanceProjectClosed":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FreelanceProjectClosed)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FreelanceProjectCompleted":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FreelanceProjectCompleted)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FreelanceProjectCreated":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FreelanceProjectCreated)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FreelanceProjectExpired":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FreelanceProjectExpired)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FreelanceProjectLimitReached":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FreelanceProjectLimitReached)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "FreelanceProjectParticipantKicked":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(FreelanceProjectParticipantKicked)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1911,13 +2189,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "IHubDestroyedByBillFailure":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(IHubDestroyedByBillFailure)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1927,13 +2205,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "IndustryOperationFinished":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(IndustryOperationFinished)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1943,13 +2221,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "IndustryTeamAuctionWon":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(IndustryTeamAuctionWon)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1959,13 +2237,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "InvasionCompletedMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(InvasionCompletedMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1975,13 +2253,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "InvasionSystemLogin":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(InvasionSystemLogin)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -1991,13 +2269,77 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "InvasionSystemStart":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(InvasionSystemStart)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "LPAutoRedeemed":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(LPAutoRedeemed)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "MercenaryDenAttacked":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(MercenaryDenAttacked)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "MercenaryDenNewMTO":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(MercenaryDenNewMTO)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "MercenaryDenReinforced":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(MercenaryDenReinforced)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2007,13 +2349,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "MissionCanceledTriglavian":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(MissionCanceledTriglavian)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2023,13 +2365,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "MissionTimeoutMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(MissionTimeoutMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2039,13 +2381,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "MutualWarExpired":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(MutualWarExpired)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2055,13 +2397,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "MutualWarInviteAccepted":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(MutualWarInviteAccepted)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2071,13 +2413,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "MutualWarInviteRejected":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(MutualWarInviteRejected)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2087,13 +2429,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "MutualWarInviteSent":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(MutualWarInviteSent)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2103,13 +2445,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "OfferToAllyRetracted":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(OfferToAllyRetracted)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2119,13 +2461,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "OfficeLeaseCanceledInsufficientStandings":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(OfficeLeaseCanceledInsufficientStandings)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2135,13 +2477,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "RaffleCreated":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(RaffleCreated)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2151,13 +2493,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "RaffleExpired":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(RaffleExpired)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2167,13 +2509,125 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "RaffleFinished":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(RaffleFinished)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "SPAutoRedeemed":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(SPAutoRedeemed)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "SkinSequencingCompleted":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(SkinSequencingCompleted)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "SkyhookDeployed":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(SkyhookDeployed)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "SkyhookDestroyed":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(SkyhookDestroyed)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "SkyhookLostShields":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(SkyhookLostShields)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "SkyhookOnline":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(SkyhookOnline)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "SkyhookUnderAttack":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(SkyhookUnderAttack)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2183,13 +2637,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "SovCorpBillLateMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(SovCorpBillLateMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2199,13 +2653,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "SovCorpClaimFailMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(SovCorpClaimFailMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2215,13 +2669,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "SovDisruptorMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(SovDisruptorMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2231,13 +2685,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StationAggressionMsg1":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StationAggressionMsg1)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2247,13 +2701,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StationAggressionMsg2":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StationAggressionMsg2)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2263,13 +2717,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StationConquerMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StationConquerMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2279,13 +2733,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StationStateChangeMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StationStateChangeMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2295,13 +2749,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StoryLineMissionAvailableMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StoryLineMissionAvailableMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2311,13 +2765,45 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StructureCourierContractChanged":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StructureCourierContractChanged)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "StructureLowReagentsAlert":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(StructureLowReagentsAlert)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
+		if err != nil {
+			spew.Dump(n)
+			return nil, err
+		}
+		return value, nil
+
+	case "StructureNoReagentsAlert":
+		bytes, _ := yaml.Marshal(n)
+		fmt.Println(string(bytes))
+		genType, err := NotificationGenerator(string(n.Type), text(n))
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println(string(genType))
+		value := new(StructureNoReagentsAlert)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2327,13 +2813,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StructurePaintPurchased":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StructurePaintPurchased)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2343,13 +2829,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StructuresJobsCancelled":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StructuresJobsCancelled)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2359,13 +2845,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "StructuresJobsPaused":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(StructuresJobsPaused)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2375,13 +2861,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "TransactionReversalMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(TransactionReversalMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2391,13 +2877,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "TutorialMsg":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(TutorialMsg)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2407,13 +2893,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "WarAllyInherited":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(WarAllyInherited)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2423,13 +2909,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "WarConcordInvalidates":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(WarConcordInvalidates)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2439,13 +2925,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "WarEndedHqSecurityDrop":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(WarEndedHqSecurityDrop)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2455,13 +2941,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "WarRetracted":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil, err
 		}
 		fmt.Println(string(genType))
 		value := new(WarRetracted)
-		err = yaml.Unmarshal([]byte(n.Text), &value)
+		err = yaml.Unmarshal([]byte(text(n)), &value)
 		if err != nil {
 			spew.Dump(n)
 			return nil, err
@@ -2508,9 +2994,15 @@ type CorporationGoalCompleted interface{}
 
 type CorporationGoalCreated interface{}
 
+type CorporationGoalExpired interface{}
+
+type CorporationGoalLimitReached interface{}
+
 type CorporationGoalNameChange interface{}
 
 type CorporationLeft interface{}
+
+type DailyItemRewardAutoClaimed interface{}
 
 type DistrictAttacked interface{}
 
@@ -2520,11 +3012,39 @@ type ESSMainBankLink interface{}
 
 type ExpertSystemExpiryImminent interface{}
 
+type FWAllianceKickCeoIndividualStandingWarning interface{}
+
 type FWAllianceKickMsg interface{}
+
+type FWAllianceKickedCeoIndividualStanding interface{}
 
 type FWCharKickMsg interface{}
 
 type FWCharWarningMsg interface{}
+
+type FWCharacterKickFromCorpIndividualStandingWarning interface{}
+
+type FWCharacterKickedFromCorpIndividualStanding interface{}
+
+type FWCorporationKickCeoIndividualStandingWarning interface{}
+
+type FWCorporationKickedCeoIndividualStanding interface{}
+
+type FacWarDirectEnlistmentRevoked interface{}
+
+type FreelanceProjectACLDeleted interface{}
+
+type FreelanceProjectClosed interface{}
+
+type FreelanceProjectCompleted interface{}
+
+type FreelanceProjectCreated interface{}
+
+type FreelanceProjectExpired interface{}
+
+type FreelanceProjectLimitReached interface{}
+
+type FreelanceProjectParticipantKicked interface{}
 
 type IHubDestroyedByBillFailure interface{}
 
@@ -2537,6 +3057,14 @@ type InvasionCompletedMsg interface{}
 type InvasionSystemLogin interface{}
 
 type InvasionSystemStart interface{}
+
+type LPAutoRedeemed interface{}
+
+type MercenaryDenAttacked interface{}
+
+type MercenaryDenNewMTO interface{}
+
+type MercenaryDenReinforced interface{}
 
 type MissionCanceledTriglavian interface{}
 
@@ -2560,6 +3088,20 @@ type RaffleExpired interface{}
 
 type RaffleFinished interface{}
 
+type SPAutoRedeemed interface{}
+
+type SkinSequencingCompleted interface{}
+
+type SkyhookDeployed interface{}
+
+type SkyhookDestroyed interface{}
+
+type SkyhookLostShields interface{}
+
+type SkyhookOnline interface{}
+
+type SkyhookUnderAttack interface{}
+
 type SovCorpBillLateMsg interface{}
 
 type SovCorpClaimFailMsg interface{}
@@ -2577,6 +3119,10 @@ type StationStateChangeMsg interface{}
 type StoryLineMissionAvailableMsg interface{}
 
 type StructureCourierContractChanged interface{}
+
+type StructureLowReagentsAlert interface{}
+
+type StructureNoReagentsAlert interface{}
 
 type StructurePaintPurchased interface{}
 

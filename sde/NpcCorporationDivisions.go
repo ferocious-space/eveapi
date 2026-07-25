@@ -25,13 +25,13 @@ func (x NpcCorporationDivisionMap) Get(ID int32) *NpcCorporationDivision {
 }
 
 type NpcCorporationDivision struct {
-	Description      *string                                 `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
-	InternalName     *string                                 `bson:"internalName,omitempty" db:"internalName,omitempty" json:"internalName,omitempty" yaml:"internalName,omitempty"`
-	LeaderTypeNameID *NpcCorporationDivisionLeaderTypeNameID `bson:"leaderTypeNameID,omitempty" db:"leaderTypeNameID,omitempty" json:"leaderTypeNameID,omitempty" yaml:"leaderTypeNameID,omitempty"`
-	NameID           *NpcCorporationDivisionNameID           `bson:"nameID,omitempty" db:"nameID,omitempty" json:"nameID,omitempty" yaml:"nameID,omitempty"`
-	DescriptionID    *NpcCorporationDivisionDescriptionID    `bson:"descriptionID,omitempty" db:"descriptionID,omitempty" json:"descriptionID,omitempty" yaml:"descriptionID,omitempty"`
+	DisplayName    *string                               `bson:"displayName,omitempty" db:"displayName,omitempty" json:"displayName,omitempty" yaml:"displayName,omitempty"`
+	InternalName   *string                               `bson:"internalName,omitempty" db:"internalName,omitempty" json:"internalName,omitempty" yaml:"internalName,omitempty"`
+	LeaderTypeName *NpcCorporationDivisionLeaderTypeName `bson:"leaderTypeName,omitempty" db:"leaderTypeName,omitempty" json:"leaderTypeName,omitempty" yaml:"leaderTypeName,omitempty"`
+	Name           *NpcCorporationDivisionName           `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
+	Description    *NpcCorporationDivisionDescription    `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
 }
-type NpcCorporationDivisionDescriptionID struct {
+type NpcCorporationDivisionDescription struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
@@ -41,7 +41,7 @@ type NpcCorporationDivisionDescriptionID struct {
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
 	Zh *string `bson:"zh,omitempty" db:"zh,omitempty" json:"zh,omitempty" yaml:"zh,omitempty"`
 }
-type NpcCorporationDivisionLeaderTypeNameID struct {
+type NpcCorporationDivisionLeaderTypeName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
@@ -51,7 +51,7 @@ type NpcCorporationDivisionLeaderTypeNameID struct {
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
 	Zh *string `bson:"zh,omitempty" db:"zh,omitempty" json:"zh,omitempty" yaml:"zh,omitempty"`
 }
-type NpcCorporationDivisionNameID struct {
+type NpcCorporationDivisionName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

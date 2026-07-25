@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/go-openapi/inflect"
 	"gopkg.in/yaml.v3"
@@ -24,6 +25,64 @@ func isTypeEmpty(in reflect.Type) bool {
 
 func ptrValue(in interface{}) reflect.Type {
 	return reflect.PtrTo(reflect.TypeOf(in))
+}
+
+// goFieldName reports the exported Go field name for a YAML key, and whether
+// the key was already usable as one. Keys that need rewriting (UUIDs, dotted
+// names, non-Latin text) signal a dictionary rather than a record, which the
+// caller uses to pick map[string]T over a struct.
+func goFieldName(key string) (name string, clean bool) {
+	camel := inflect.Capitalize(inflect.Camelize(key))
+	var b strings.Builder
+	for _, r := range camel {
+		if r == '_' || unicode.IsDigit(r) || unicode.IsLetter(r) {
+			b.WriteRune(r)
+		}
+	}
+	name = b.String()
+	if name == "" {
+		return "Field", false
+	}
+	runes := []rune(name)
+	if !unicode.IsUpper(runes[0]) {
+		// Leading digit, or a letter with no uppercase form (CJK); either way
+		// the field would be unexported or syntactically invalid.
+		upper := unicode.ToUpper(runes[0])
+		if upper == runes[0] {
+			return "F" + name, false
+		}
+		runes[0] = upper
+		name = string(runes)
+	}
+	return name, name == camel
+}
+
+// keyKind classifies a YAML mapping's keys so the map/struct decision and the
+// key type are derived from every key, not just the first one.
+func keyKind(node *yaml.Node) (allUint, allNumeric, allCleanNames bool) {
+	allUint, allNumeric, allCleanNames = true, true, true
+	for i := 0; i < len(node.Content); i += 2 {
+		v := node.Content[i].Value
+		if _, err := strconv.ParseUint(v, 10, 32); err != nil {
+			allUint = false
+		}
+		if _, err := strconv.ParseFloat(v, 64); err != nil {
+			allNumeric = false
+		}
+		if _, clean := goFieldName(v); !clean {
+			allCleanNames = false
+		}
+	}
+	return
+}
+
+// mergedValues merges the value type of every entry in a mapping node.
+func mergedValues(node *yaml.Node, depth int, mappings map[string]typeMapping) reflect.Type {
+	values := nodeWalk(node.Content[1], depth+1, mappings, node.Content[0].Value)
+	for i := 2; i < len(node.Content); i += 2 {
+		values = deepMerge(values, nodeWalk(node.Content[i+1], depth+1, mappings, node.Content[i].Value))
+	}
+	return values
 }
 
 type typeMapping struct {
@@ -74,38 +133,44 @@ func nodeWalk(node *yaml.Node, depth int, mappings map[string]typeMapping, name 
 			mapping[node.Content[i].Tag] = true
 		}
 		if len(mapping) > 1 {
-			panic(mapping)
+			panic(fmt.Sprintf("mixed key types %v in mapping at line %d column %d (key %q)",
+				mapping, node.Line, node.Column, name))
 		}
 		if len(mapping) == 0 {
 			return typeEmpty()
 		}
+		allUint, allNumeric, allCleanNames := keyKind(node)
 		for k := range mapping {
 			if k == "!!str" {
-				isFloat := false
-				isInt := false
-				_, err := strconv.ParseFloat(node.Content[0].Value, 64)
-				if err == nil {
-					isFloat = true
-				}
-				_, err = strconv.ParseUint(node.Content[0].Value, 10, 32)
-				if err == nil {
-					isInt = true
-				}
-				if isInt {
+				// Decided from every key, not just the first: a mapping is only
+				// numerically keyed if all of its keys are numbers.
+				switch {
+				case allUint:
 					k = "!!int"
-				} else {
-					if isFloat {
-						k = "!!float"
-					}
+				case allNumeric:
+					k = "!!float"
+				case !allCleanNames:
+					// Keys that cannot be Go field names (UUIDs, dotted paths)
+					// mean this is a dictionary, not a record.
+					return reflect.MapOf(reflect.TypeOf(""), mergedValues(node, depth, mappings))
 				}
 			}
 			switch k {
 			case "!!str":
 				var fields []reflect.StructField
+				used := make(map[string]int, len(node.Content)/2)
 				for i := 0; i < len(node.Content); i += 2 {
 					// fmt.Printf("%smap[%s(%s)]%s (allstring)\n", strings.Repeat("\t", depth), node.Content[i].Tag, node.Content[i].Value, node.Content[i+1].Tag)
 
-					fieldName := inflect.Capitalize(inflect.Camelize(node.Content[i].Value))
+					fieldName, _ := goFieldName(node.Content[i].Value)
+					// Distinct YAML keys can camelize to one Go name; reflect
+					// rejects duplicate fields, so suffix the later ones.
+					if n := used[fieldName]; n > 0 {
+						used[fieldName] = n + 1
+						fieldName = fmt.Sprintf("%s_%d", fieldName, n+1)
+					} else {
+						used[fieldName] = 1
+					}
 					nodeType := nodeWalk(node.Content[i+1], depth+1, mappings, node.Content[i].Value)
 					structTag := ""
 					isPtr := false
@@ -175,95 +240,80 @@ func nodeWalk(node *yaml.Node, depth int, mappings map[string]typeMapping, name 
 				_ = strRetName
 				return strRet
 			case "!!int":
-				values := nodeWalk(node.Content[1], depth+1, mappings, node.Content[0].Value)
-				for i := 2; i < len(node.Content); i += 2 {
-					// fmt.Printf("%s%s(%s) - %s (allint)\n", strings.Repeat("\t", depth), node.Content[i].Tag, node.Content[i].Value, node.Content[i+1].Tag)
-					values = deepMerge(values, nodeWalk(node.Content[i+1], depth+1, mappings, node.Content[i].Value))
-				}
-				mapRet := reflect.MapOf(reflect.TypeOf(int32(0)), values)
-				mapType := mapRet.String()
-				_ = mapType
-				return mapRet
+				return reflect.MapOf(reflect.TypeOf(int32(0)), mergedValues(node, depth, mappings))
 			case "!!float":
-				values := nodeWalk(node.Content[1], depth+1, mappings, node.Content[0].Value)
-				for i := 2; i < len(node.Content); i += 2 {
-					// fmt.Printf("%s%s(%s) - %s (allfloat)\n", strings.Repeat("\t", depth), node.Content[i].Tag, node.Content[i].Value, node.Content[i+1].Tag)
-					values = deepMerge(values, nodeWalk(node.Content[i+1], depth+1, mappings, node.Content[i].Value))
-				}
-				mapRet := reflect.MapOf(reflect.TypeOf(float64(0)), values)
-				mapType := mapRet.String()
-				_ = mapType
-				return mapRet
+				return reflect.MapOf(reflect.TypeOf(float64(0)), mergedValues(node, depth, mappings))
 			default:
 				return typeEmpty()
 			}
 		}
 		return typeEmpty()
 	case "!!seq":
-		mapping := make(map[string]bool)
-		for i := 0; i < len(node.Content); i++ {
-			mapping[node.Content[i].Tag] = true
+		if len(node.Content) == 0 {
+			return reflect.SliceOf(typeEmpty())
 		}
-		for k := range mapping {
-			switch k {
-			case "!!int", "!!str":
-				hasFloats := false
-				hasInts := false
-				for i := 0; i < len(node.Content); i++ {
-					isInt := false
-					for _, bases := range []int{10, 16, 2, 8, 60} {
-						_, err := strconv.ParseInt(node.Content[i].Value, bases, 64)
-						if err == nil {
-							isInt = true
-							hasInts = true
-							break
-						}
-					}
-					_, err := strconv.ParseFloat(node.Content[i].Value, 64)
-					if err == nil && !isInt {
-						hasFloats = true
-					}
+		tags := make(map[string]bool)
+		for i := 0; i < len(node.Content); i++ {
+			tags[node.Content[i].Tag] = true
+		}
+		// Nulls carry no type information. Ignoring them where anything else is
+		// present keeps [null, {a: 1}] from depending on iteration order.
+		if len(tags) > 1 {
+			delete(tags, "!!null")
+		}
+
+		// Structured elements: merge every element rather than picking one tag.
+		if tags["!!map"] || tags["!!seq"] {
+			alltypes := make([]reflect.Type, 0, len(node.Content))
+			for _, elems := range node.Content {
+				el := nodeWalk(elems, depth+1, mappings, "")
+				if el.Kind() == reflect.Ptr {
+					el = el.Elem()
 				}
-				if !hasFloats {
-					if !hasInts {
-						return reflect.SliceOf(reflect.TypeOf(string("")))
-					}
-					return reflect.SliceOf(reflect.TypeOf(int32(0)))
-				} else {
-					return reflect.SliceOf(reflect.TypeOf(float64(0)))
+				alltypes = append(alltypes, el)
+			}
+			return reflect.SliceOf(DeepMergeList(alltypes))
+		}
+
+		// Scalars resolve by fixed precedence, so the result never depends on
+		// Go's randomized map iteration order.
+		switch {
+		case tags["!!str"]:
+			// A quoted scalar that is entirely decimal is still treated as a
+			// number, but only base 10 — probing base 16 turned any hex-looking
+			// word ("de", "abc") into an integer.
+			allNumeric, anyFloat := true, tags["!!float"]
+			for _, c := range node.Content {
+				if c.Tag == "!!null" {
+					continue
 				}
-			case "!!bool":
-				return reflect.SliceOf(reflect.TypeOf(true))
-			case "!!null":
-				return ptrValue(typeEmpty())
-			case "!!float":
-				return reflect.SliceOf(reflect.TypeOf(float64(0)))
-			case "!!seq":
-				alltypes := make([]reflect.Type, 0)
-				for _, elems := range node.Content {
-					el := nodeWalk(elems, depth+1, mappings, "")
-					if el.Kind() == reflect.Ptr {
-						el = el.Elem()
-					}
-					alltypes = append(alltypes, el)
+				if _, err := strconv.ParseInt(c.Value, 10, 64); err == nil {
+					continue
 				}
-				return reflect.SliceOf(DeepMergeList(alltypes))
-			case "!!map":
-				alltypes := make([]reflect.Type, 0)
-				for _, elems := range node.Content {
-					el := nodeWalk(elems, depth+1, mappings, "")
-					if el.Kind() == reflect.Ptr {
-						el = el.Elem()
-					}
-					alltypes = append(alltypes, el)
+				if _, err := strconv.ParseFloat(c.Value, 64); err == nil {
+					anyFloat = true
+					continue
 				}
-				sliceRet := reflect.SliceOf(DeepMergeList(alltypes))
-				sliceType := sliceRet.String()
-				_ = sliceType
-				return sliceRet
-			default:
+				allNumeric = false
+				break
+			}
+			if !allNumeric {
 				return reflect.SliceOf(reflect.TypeOf(string("")))
 			}
+			if anyFloat {
+				return reflect.SliceOf(reflect.TypeOf(float64(0)))
+			}
+			return reflect.SliceOf(reflect.TypeOf(int32(0)))
+		case tags["!!float"]:
+			return reflect.SliceOf(reflect.TypeOf(float64(0)))
+		case tags["!!int"]:
+			return reflect.SliceOf(reflect.TypeOf(int32(0)))
+		case tags["!!bool"]:
+			return reflect.SliceOf(reflect.TypeOf(true))
+		case tags["!!timestamp"]:
+			return reflect.SliceOf(reflect.TypeOf(time.Time{}))
+		case tags["!!null"]:
+			return reflect.SliceOf(typeEmpty())
 		}
 		return reflect.SliceOf(typeEmpty())
 	default:

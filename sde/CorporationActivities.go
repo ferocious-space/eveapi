@@ -25,9 +25,9 @@ func (x CorporationActivityMap) Get(ID int32) *CorporationActivity {
 }
 
 type CorporationActivity struct {
-	NameID *CorporationActivityNameID `bson:"nameID,omitempty" db:"nameID,omitempty" json:"nameID,omitempty" yaml:"nameID,omitempty"`
+	Name *CorporationActivityName `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
 }
-type CorporationActivityNameID struct {
+type CorporationActivityName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

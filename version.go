@@ -28,33 +28,20 @@ import (
 	"sync"
 	"time"
 
-	openapiRuntime "github.com/go-openapi/runtime"
-	httptransport "github.com/go-openapi/runtime/client"
-	"github.com/go-openapi/strfmt"
-	"github.com/goccy/go-json"
 	"github.com/pkg/errors"
 	"gopkg.in/yaml.v3"
 
 	"github.com/ferocious-space/eveapi/esi"
 )
 
-func NewAPIClient(cachedClient *http.Client) *esi.EVESwaggerInterface {
-	apiRuntime := httptransport.NewWithClient(esi.DefaultHost, esi.DefaultBasePath, esi.DefaultSchemes, cachedClient)
-	apiRuntime.Consumers[openapiRuntime.JSONMime] = openapiRuntime.ConsumerFunc(
-		func(reader io.Reader, data interface{}) error {
-			dec := json.NewDecoder(reader)
-			dec.UseNumber()
-			return dec.Decode(data)
-		},
-	)
-	apiRuntime.Producers[openapiRuntime.JSONMime] = openapiRuntime.ProducerFunc(
-		func(writer io.Writer, data interface{}) error {
-			enc := json.NewEncoder(writer)
-			enc.SetEscapeHTML(false)
-			return enc.Encode(data)
-		},
-	)
-	return esi.New(apiRuntime, strfmt.Default)
+// NewAPIClient returns an ESI client pinned to the compatibility date this
+// package was generated against. Pass nil to use http.DefaultClient.
+func NewAPIClient(cachedClient *http.Client) (*esi.ClientWithResponses, error) {
+	opts := []esi.ClientOption{esi.WithCompatibilityDate(esi.CompatibilityDate)}
+	if cachedClient != nil {
+		opts = append(opts, esi.WithHTTPClient(cachedClient))
+	}
+	return esi.NewClientWithResponses(esi.DefaultServer, opts...)
 }
 
 type downloadInfo struct {
@@ -62,7 +49,9 @@ type downloadInfo struct {
 	LastModified time.Time
 }
 
-const sdePath = "https://eve-static-data-export.s3-eu-west-1.amazonaws.com/tranquility/sde.zip"
+// sdePath is CCP's reworked static data export. The old S3 tranquility/sde.zip
+// is frozen at 2025-07-07 and has a different, nested layout.
+const sdePath = "https://developers.eveonline.com/static-data/eve-online-static-data-latest-yaml.zip"
 
 func DownloadSDE(client *http.Client, targetDir string, extract bool) error {
 	path := ""

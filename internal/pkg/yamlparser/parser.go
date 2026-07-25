@@ -172,16 +172,41 @@ func deepMerge(src reflect.Type, dst reflect.Type) reflect.Type {
 			return resolved
 		}
 	}
-	// they are different kind
-	if source.Kind() == reflect.Int32 && dest.Kind() == reflect.Float64 {
+	// Different kinds: widen to whichever side can represent both. Ranking the
+	// kinds makes this commutative — previously only int32/float64 was handled,
+	// so int64 and float64 resolved to whichever record happened to be merged
+	// first, and a field seen as both 1 and 1.5 could end up int64 (truncating
+	// the value, and failing to decode it at all).
+	if sRank, dRank := scalarRank(source), scalarRank(dest); sRank > 0 && dRank > 0 {
+		if sRank >= dRank {
+			return src
+		}
 		return dst
-	}
-	if source.Kind() == reflect.Float64 && dest.Kind() == reflect.Int32 {
-		return src
-	}
-	if source.Kind() == reflect.String {
-		return src
 	}
 
 	return src
+}
+
+// scalarRank orders scalar kinds narrowest to widest for deepMerge. 0 means the
+// kind is not one we widen.
+//
+// Numeric widening (int32 -> int64 -> float64) is lossless enough to decode: a
+// float value cannot be read back into an integer field at all, so the float
+// must win. Bool and string share the ladder only to keep the outcome
+// independent of record order; no Go scalar decodes both a string and a number,
+// and no current SDE field mixes them.
+func scalarRank(t reflect.Type) int {
+	switch t.Kind() {
+	case reflect.Bool:
+		return 1
+	case reflect.Int32:
+		return 2
+	case reflect.Int64:
+		return 3
+	case reflect.Float64:
+		return 4
+	case reflect.String:
+		return 5
+	}
+	return 0
 }

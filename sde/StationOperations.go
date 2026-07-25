@@ -25,20 +25,20 @@ func (x StationOperationMap) Get(ID int32) *StationOperation {
 }
 
 type StationOperation struct {
-	ActivityID          *int32                           `bson:"activityID,omitempty" db:"activityID,omitempty" json:"activityID,omitempty" yaml:"activityID,omitempty"`
-	Border              *float64                         `bson:"border,omitempty" db:"border,omitempty" json:"border,omitempty" yaml:"border,omitempty"`
-	Corridor            *float64                         `bson:"corridor,omitempty" db:"corridor,omitempty" json:"corridor,omitempty" yaml:"corridor,omitempty"`
-	DescriptionID       *StationOperationDescriptionID   `bson:"descriptionID,omitempty" db:"descriptionID,omitempty" json:"descriptionID,omitempty" yaml:"descriptionID,omitempty"`
-	Fringe              *float64                         `bson:"fringe,omitempty" db:"fringe,omitempty" json:"fringe,omitempty" yaml:"fringe,omitempty"`
-	Hub                 *float64                         `bson:"hub,omitempty" db:"hub,omitempty" json:"hub,omitempty" yaml:"hub,omitempty"`
-	ManufacturingFactor *float64                         `bson:"manufacturingFactor,omitempty" db:"manufacturingFactor,omitempty" json:"manufacturingFactor,omitempty" yaml:"manufacturingFactor,omitempty"`
-	OperationNameID     *StationOperationOperationNameID `bson:"operationNameID,omitempty" db:"operationNameID,omitempty" json:"operationNameID,omitempty" yaml:"operationNameID,omitempty"`
-	Ratio               *float64                         `bson:"ratio,omitempty" db:"ratio,omitempty" json:"ratio,omitempty" yaml:"ratio,omitempty"`
-	ResearchFactor      *float64                         `bson:"researchFactor,omitempty" db:"researchFactor,omitempty" json:"researchFactor,omitempty" yaml:"researchFactor,omitempty"`
-	Services            []int32                          `bson:"services,omitempty" db:"services,omitempty" json:"services,omitempty" yaml:"services,omitempty"`
-	StationTypes        map[int32]int32                  `bson:"stationTypes,omitempty" db:"stationTypes,omitempty" json:"stationTypes,omitempty" yaml:"stationTypes,omitempty"`
+	ActivityID          *int32                         `bson:"activityID,omitempty" db:"activityID,omitempty" json:"activityID,omitempty" yaml:"activityID,omitempty"`
+	Border              *float64                       `bson:"border,omitempty" db:"border,omitempty" json:"border,omitempty" yaml:"border,omitempty"`
+	Corridor            *float64                       `bson:"corridor,omitempty" db:"corridor,omitempty" json:"corridor,omitempty" yaml:"corridor,omitempty"`
+	Description         *StationOperationDescription   `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
+	Fringe              *float64                       `bson:"fringe,omitempty" db:"fringe,omitempty" json:"fringe,omitempty" yaml:"fringe,omitempty"`
+	Hub                 *float64                       `bson:"hub,omitempty" db:"hub,omitempty" json:"hub,omitempty" yaml:"hub,omitempty"`
+	ManufacturingFactor *float64                       `bson:"manufacturingFactor,omitempty" db:"manufacturingFactor,omitempty" json:"manufacturingFactor,omitempty" yaml:"manufacturingFactor,omitempty"`
+	OperationName       *StationOperationOperationName `bson:"operationName,omitempty" db:"operationName,omitempty" json:"operationName,omitempty" yaml:"operationName,omitempty"`
+	Ratio               *float64                       `bson:"ratio,omitempty" db:"ratio,omitempty" json:"ratio,omitempty" yaml:"ratio,omitempty"`
+	ResearchFactor      *float64                       `bson:"researchFactor,omitempty" db:"researchFactor,omitempty" json:"researchFactor,omitempty" yaml:"researchFactor,omitempty"`
+	Services            []int32                        `bson:"services,omitempty" db:"services,omitempty" json:"services,omitempty" yaml:"services,omitempty"`
+	StationTypes        map[int32]int32                `bson:"stationTypes,omitempty" db:"stationTypes,omitempty" json:"stationTypes,omitempty" yaml:"stationTypes,omitempty"`
 }
-type StationOperationDescriptionID struct {
+type StationOperationDescription struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
@@ -48,7 +48,7 @@ type StationOperationDescriptionID struct {
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
 	Zh *string `bson:"zh,omitempty" db:"zh,omitempty" json:"zh,omitempty" yaml:"zh,omitempty"`
 }
-type StationOperationOperationNameID struct {
+type StationOperationOperationName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

@@ -25,12 +25,18 @@ func (x MetaGroupMap) Get(ID int32) *MetaGroup {
 }
 
 type MetaGroup struct {
-	NameID        *MetaGroupNameID        `bson:"nameID,omitempty" db:"nameID,omitempty" json:"nameID,omitempty" yaml:"nameID,omitempty"`
-	IconID        *int32                  `bson:"iconID,omitempty" db:"iconID,omitempty" json:"iconID,omitempty" yaml:"iconID,omitempty"`
-	IconSuffix    *string                 `bson:"iconSuffix,omitempty" db:"iconSuffix,omitempty" json:"iconSuffix,omitempty" yaml:"iconSuffix,omitempty"`
-	DescriptionID *MetaGroupDescriptionID `bson:"descriptionID,omitempty" db:"descriptionID,omitempty" json:"descriptionID,omitempty" yaml:"descriptionID,omitempty"`
+	Color       *MetaGroupColor       `bson:"color,omitempty" db:"color,omitempty" json:"color,omitempty" yaml:"color,omitempty"`
+	Name        *MetaGroupName        `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
+	IconID      *int32                `bson:"iconID,omitempty" db:"iconID,omitempty" json:"iconID,omitempty" yaml:"iconID,omitempty"`
+	IconSuffix  *string               `bson:"iconSuffix,omitempty" db:"iconSuffix,omitempty" json:"iconSuffix,omitempty" yaml:"iconSuffix,omitempty"`
+	Description *MetaGroupDescription `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
 }
-type MetaGroupDescriptionID struct {
+type MetaGroupColor struct {
+	B *float64 `bson:"b,omitempty" db:"b,omitempty" json:"b,omitempty" yaml:"b,omitempty"`
+	G *float64 `bson:"g,omitempty" db:"g,omitempty" json:"g,omitempty" yaml:"g,omitempty"`
+	R *float64 `bson:"r,omitempty" db:"r,omitempty" json:"r,omitempty" yaml:"r,omitempty"`
+}
+type MetaGroupDescription struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
@@ -40,7 +46,7 @@ type MetaGroupDescriptionID struct {
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
 	Zh *string `bson:"zh,omitempty" db:"zh,omitempty" json:"zh,omitempty" yaml:"zh,omitempty"`
 }
-type MetaGroupNameID struct {
+type MetaGroupName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

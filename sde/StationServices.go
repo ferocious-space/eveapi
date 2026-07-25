@@ -25,10 +25,10 @@ func (x StationServiceMap) Get(ID int32) *StationService {
 }
 
 type StationService struct {
-	ServiceNameID *StationServiceServiceNameID `bson:"serviceNameID,omitempty" db:"serviceNameID,omitempty" json:"serviceNameID,omitempty" yaml:"serviceNameID,omitempty"`
-	DescriptionID *StationServiceDescriptionID `bson:"descriptionID,omitempty" db:"descriptionID,omitempty" json:"descriptionID,omitempty" yaml:"descriptionID,omitempty"`
+	ServiceName *StationServiceServiceName `bson:"serviceName,omitempty" db:"serviceName,omitempty" json:"serviceName,omitempty" yaml:"serviceName,omitempty"`
+	Description *StationServiceDescription `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
 }
-type StationServiceDescriptionID struct {
+type StationServiceDescription struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
@@ -38,7 +38,7 @@ type StationServiceDescriptionID struct {
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
 	Zh *string `bson:"zh,omitempty" db:"zh,omitempty" json:"zh,omitempty" yaml:"zh,omitempty"`
 }
-type StationServiceServiceNameID struct {
+type StationServiceServiceName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

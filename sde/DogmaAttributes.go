@@ -25,25 +25,25 @@ func (x DogmaAttributeMap) Get(ID int32) *DogmaAttribute {
 }
 
 type DogmaAttribute struct {
-	AttributeID          *int32                              `bson:"attributeID,omitempty" db:"attributeID,omitempty" json:"attributeID,omitempty" yaml:"attributeID,omitempty"`
-	CategoryID           *int32                              `bson:"categoryID,omitempty" db:"categoryID,omitempty" json:"categoryID,omitempty" yaml:"categoryID,omitempty"`
-	DataType             *int32                              `bson:"dataType,omitempty" db:"dataType,omitempty" json:"dataType,omitempty" yaml:"dataType,omitempty"`
-	DefaultValue         *float64                            `bson:"defaultValue,omitempty" db:"defaultValue,omitempty" json:"defaultValue,omitempty" yaml:"defaultValue,omitempty"`
-	Description          *string                             `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
-	HighIsGood           *bool                               `bson:"highIsGood,omitempty" db:"highIsGood,omitempty" json:"highIsGood,omitempty" yaml:"highIsGood,omitempty"`
-	Name                 *string                             `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
-	Published            *bool                               `bson:"published,omitempty" db:"published,omitempty" json:"published,omitempty" yaml:"published,omitempty"`
-	Stackable            *bool                               `bson:"stackable,omitempty" db:"stackable,omitempty" json:"stackable,omitempty" yaml:"stackable,omitempty"`
-	DisplayNameID        *DogmaAttributeDisplayNameID        `bson:"displayNameID,omitempty" db:"displayNameID,omitempty" json:"displayNameID,omitempty" yaml:"displayNameID,omitempty"`
-	IconID               *int32                              `bson:"iconID,omitempty" db:"iconID,omitempty" json:"iconID,omitempty" yaml:"iconID,omitempty"`
-	TooltipDescriptionID *DogmaAttributeTooltipDescriptionID `bson:"tooltipDescriptionID,omitempty" db:"tooltipDescriptionID,omitempty" json:"tooltipDescriptionID,omitempty" yaml:"tooltipDescriptionID,omitempty"`
-	TooltipTitleID       *DogmaAttributeTooltipTitleID       `bson:"tooltipTitleID,omitempty" db:"tooltipTitleID,omitempty" json:"tooltipTitleID,omitempty" yaml:"tooltipTitleID,omitempty"`
-	UnitID               *int32                              `bson:"unitID,omitempty" db:"unitID,omitempty" json:"unitID,omitempty" yaml:"unitID,omitempty"`
-	ChargeRechargeTimeID *int64                              `bson:"chargeRechargeTimeID,omitempty" db:"chargeRechargeTimeID,omitempty" json:"chargeRechargeTimeID,omitempty" yaml:"chargeRechargeTimeID,omitempty"`
-	MaxAttributeID       *int32                              `bson:"maxAttributeID,omitempty" db:"maxAttributeID,omitempty" json:"maxAttributeID,omitempty" yaml:"maxAttributeID,omitempty"`
-	DisplayWhenZero      *bool                               `bson:"displayWhenZero,omitempty" db:"displayWhenZero,omitempty" json:"displayWhenZero,omitempty" yaml:"displayWhenZero,omitempty"`
+	AttributeCategoryID  *int32                            `bson:"attributeCategoryID,omitempty" db:"attributeCategoryID,omitempty" json:"attributeCategoryID,omitempty" yaml:"attributeCategoryID,omitempty"`
+	DataType             *int32                            `bson:"dataType,omitempty" db:"dataType,omitempty" json:"dataType,omitempty" yaml:"dataType,omitempty"`
+	DefaultValue         *float64                          `bson:"defaultValue,omitempty" db:"defaultValue,omitempty" json:"defaultValue,omitempty" yaml:"defaultValue,omitempty"`
+	Description          *string                           `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
+	DisplayWhenZero      *bool                             `bson:"displayWhenZero,omitempty" db:"displayWhenZero,omitempty" json:"displayWhenZero,omitempty" yaml:"displayWhenZero,omitempty"`
+	HighIsGood           *bool                             `bson:"highIsGood,omitempty" db:"highIsGood,omitempty" json:"highIsGood,omitempty" yaml:"highIsGood,omitempty"`
+	Name                 *string                           `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
+	Published            *bool                             `bson:"published,omitempty" db:"published,omitempty" json:"published,omitempty" yaml:"published,omitempty"`
+	Stackable            *bool                             `bson:"stackable,omitempty" db:"stackable,omitempty" json:"stackable,omitempty" yaml:"stackable,omitempty"`
+	DisplayName          *DogmaAttributeDisplayName        `bson:"displayName,omitempty" db:"displayName,omitempty" json:"displayName,omitempty" yaml:"displayName,omitempty"`
+	IconID               *int32                            `bson:"iconID,omitempty" db:"iconID,omitempty" json:"iconID,omitempty" yaml:"iconID,omitempty"`
+	TooltipDescription   *DogmaAttributeTooltipDescription `bson:"tooltipDescription,omitempty" db:"tooltipDescription,omitempty" json:"tooltipDescription,omitempty" yaml:"tooltipDescription,omitempty"`
+	TooltipTitle         *DogmaAttributeTooltipTitle       `bson:"tooltipTitle,omitempty" db:"tooltipTitle,omitempty" json:"tooltipTitle,omitempty" yaml:"tooltipTitle,omitempty"`
+	UnitID               *int32                            `bson:"unitID,omitempty" db:"unitID,omitempty" json:"unitID,omitempty" yaml:"unitID,omitempty"`
+	ChargeRechargeTimeID *int64                            `bson:"chargeRechargeTimeID,omitempty" db:"chargeRechargeTimeID,omitempty" json:"chargeRechargeTimeID,omitempty" yaml:"chargeRechargeTimeID,omitempty"`
+	MaxAttributeID       *int32                            `bson:"maxAttributeID,omitempty" db:"maxAttributeID,omitempty" json:"maxAttributeID,omitempty" yaml:"maxAttributeID,omitempty"`
+	MinAttributeID       *int32                            `bson:"minAttributeID,omitempty" db:"minAttributeID,omitempty" json:"minAttributeID,omitempty" yaml:"minAttributeID,omitempty"`
 }
-type DogmaAttributeDisplayNameID struct {
+type DogmaAttributeDisplayName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
@@ -53,7 +53,7 @@ type DogmaAttributeDisplayNameID struct {
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
 	Zh *string `bson:"zh,omitempty" db:"zh,omitempty" json:"zh,omitempty" yaml:"zh,omitempty"`
 }
-type DogmaAttributeTooltipDescriptionID struct {
+type DogmaAttributeTooltipDescription struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
@@ -63,7 +63,7 @@ type DogmaAttributeTooltipDescriptionID struct {
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
 	Zh *string `bson:"zh,omitempty" db:"zh,omitempty" json:"zh,omitempty" yaml:"zh,omitempty"`
 }
-type DogmaAttributeTooltipTitleID struct {
+type DogmaAttributeTooltipTitle struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

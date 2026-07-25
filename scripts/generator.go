@@ -21,6 +21,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"go/ast"
 	"go/format"
 	"go/parser"
@@ -55,18 +56,24 @@ import (
 	"strings"
 	"errors"
 	"github.com/davecgh/go-spew/spew"
-	"github.com/go-openapi/swag"
 	"gopkg.in/yaml.v3"
 
-	"github.com/ferocious-space/eveapi/esi/character"
+	"github.com/ferocious-space/eveapi/esi"
 )
 
-func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyItems0) (interface{},error) {
-	switch strings.TrimSpace(swag.StringValue(n.Type)) {
+func text(n *esi.CharactersCharacterIdNotificationsGetItem) string {
+	if n.Text == nil {
+		return ""
+	}
+	return *n.Text
+}
+
+func ParseNotification(n *esi.CharactersCharacterIdNotificationsGetItem) (interface{},error) {
+	switch strings.TrimSpace(string(n.Type)) {
 	{{range $decl := .Structs }}
 	case "{{$decl}}":
 		value := new({{$decl}})
-		err := yaml.Unmarshal([]byte(n.Text),&value)
+		err := yaml.Unmarshal([]byte(text(n)),&value)
 		if err != nil {
 			spew.Dump(n)
 			return nil,err
@@ -78,13 +85,13 @@ func ParseNotification(n *character.GetCharactersCharacterIDNotificationsOKBodyI
 	case "{{$decl}}":
 		bytes, _ := yaml.Marshal(n)
 		fmt.Println(string(bytes))
-		genType, err := NotificationGenerator(*n.Type, n.Text)
+		genType, err := NotificationGenerator(string(n.Type), text(n))
 		if err != nil {
 			return nil,err
 		}
 		fmt.Println(string(genType))
 		value := new({{$decl}})
-		err = yaml.Unmarshal([]byte(n.Text),&value)
+		err = yaml.Unmarshal([]byte(text(n)),&value)
 		if err != nil {
 			spew.Dump(n)
 			return nil,err
@@ -137,50 +144,59 @@ func (s *{{$agr.Struct}}) Get{{$agr.Field}}() time.Time {
 			}
 		}
 	}
+	// Notification type names are read from the generated spec rather than
+	// from generated Go, so this does not depend on how the client is emitted.
+	specRaw, err := os.ReadFile("esi-openapi.json")
+	if err != nil {
+		log.Fatal("reading esi-openapi.json: ", err)
+	}
+	var spec struct {
+		Components struct {
+			Schemas struct {
+				Notifications struct {
+					Items struct {
+						Properties struct {
+							Type struct {
+								Enum []string `json:"enum"`
+							} `json:"type"`
+						} `json:"properties"`
+					} `json:"items"`
+				} `json:"CharactersCharacterIdNotificationsGet"`
+			} `json:"schemas"`
+		} `json:"components"`
+	}
+	if err := json.Unmarshal(specRaw, &spec); err != nil {
+		log.Fatal("parsing esi-openapi.json: ", err)
+	}
+	enum := spec.Components.Schemas.Notifications.Items.Properties.Type.Enum
+	if len(enum) == 0 {
+		log.Fatal("no notification types found in esi-openapi.json")
+	}
+	for _, rawName := range enum {
+		// CCP ships at least one value with a trailing space ("WarAdopted ").
+		// The dispatch trims the incoming value, so trim here to match.
+		name := strings.TrimSpace(rawName)
+		valid := false
+		for _, s := range p.Structs {
+			if s == name {
+				valid = true
+				break
+			}
+		}
+		if !valid {
+			p.Missing = append(p.Missing, name)
+			println("missing ", name)
+		}
+	}
+
+	// Created only after every fallible step above, so a failure cannot leave
+	// notifications/parser.go truncated.
 	fi, err := os.Create("notifications/parser.go")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer fi.Close()
 
-	fs2 := token.NewFileSet()
-	f2, err := parser.ParseFile(
-		fs2,
-		"esi/character/get_characters_character_id_notifications_responses.go",
-		nil,
-		parser.AllErrors,
-	)
-	if err != nil {
-		spew.Dump(err)
-		return
-	}
-
-	for _, k := range f2.Decls {
-		switch k.(type) {
-		case *ast.GenDecl:
-			typeDecl := k.(*ast.GenDecl)
-			for _, s := range typeDecl.Specs {
-				switch s.(type) {
-				case *ast.ValueSpec:
-					structDecl := s.(*ast.ValueSpec).Names[0].Name
-					if strings.Contains(structDecl, "GetCharactersCharacterIDNotificationsOKBodyItems0Type") {
-						enu := strings.TrimPrefix(structDecl, "GetCharactersCharacterIDNotificationsOKBodyItems0Type")
-						valid := false
-						for e := range p.Structs {
-							if p.Structs[e] == enu {
-								valid = true
-								break
-							}
-						}
-						if !valid {
-							p.Missing = append(p.Missing, enu)
-							println("missing ", enu)
-						}
-					}
-				}
-			}
-		}
-	}
 	wr := new(bytes.Buffer)
 	_ = tmpl.Execute(wr, p)
 	fmted, err := format.Source(wr.Bytes())

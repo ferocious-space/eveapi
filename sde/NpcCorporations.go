@@ -27,15 +27,14 @@ func (x NpcCorporationMap) Get(ID int32) *NpcCorporation {
 type NpcCorporation struct {
 	CeoID                      *int32                            `bson:"ceoID,omitempty" db:"ceoID,omitempty" json:"ceoID,omitempty" yaml:"ceoID,omitempty"`
 	Deleted                    *bool                             `bson:"deleted,omitempty" db:"deleted,omitempty" json:"deleted,omitempty" yaml:"deleted,omitempty"`
-	DescriptionID              *NpcCorporationDescriptionID      `bson:"descriptionID,omitempty" db:"descriptionID,omitempty" json:"descriptionID,omitempty" yaml:"descriptionID,omitempty"`
+	Description                *NpcCorporationDescription        `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
 	Extent                     *string                           `bson:"extent,omitempty" db:"extent,omitempty" json:"extent,omitempty" yaml:"extent,omitempty"`
 	HasPlayerPersonnelManager  *bool                             `bson:"hasPlayerPersonnelManager,omitempty" db:"hasPlayerPersonnelManager,omitempty" json:"hasPlayerPersonnelManager,omitempty" yaml:"hasPlayerPersonnelManager,omitempty"`
 	InitialPrice               *int32                            `bson:"initialPrice,omitempty" db:"initialPrice,omitempty" json:"initialPrice,omitempty" yaml:"initialPrice,omitempty"`
 	MemberLimit                *int32                            `bson:"memberLimit,omitempty" db:"memberLimit,omitempty" json:"memberLimit,omitempty" yaml:"memberLimit,omitempty"`
 	MinSecurity                *float64                          `bson:"minSecurity,omitempty" db:"minSecurity,omitempty" json:"minSecurity,omitempty" yaml:"minSecurity,omitempty"`
 	MinimumJoinStanding        *int32                            `bson:"minimumJoinStanding,omitempty" db:"minimumJoinStanding,omitempty" json:"minimumJoinStanding,omitempty" yaml:"minimumJoinStanding,omitempty"`
-	NameID                     *NpcCorporationNameID             `bson:"nameID,omitempty" db:"nameID,omitempty" json:"nameID,omitempty" yaml:"nameID,omitempty"`
-	PublicShares               *int32                            `bson:"publicShares,omitempty" db:"publicShares,omitempty" json:"publicShares,omitempty" yaml:"publicShares,omitempty"`
+	Name                       *NpcCorporationName               `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
 	SendCharTerminationMessage *bool                             `bson:"sendCharTerminationMessage,omitempty" db:"sendCharTerminationMessage,omitempty" json:"sendCharTerminationMessage,omitempty" yaml:"sendCharTerminationMessage,omitempty"`
 	Shares                     *int32                            `bson:"shares,omitempty" db:"shares,omitempty" json:"shares,omitempty" yaml:"shares,omitempty"`
 	Size                       *string                           `bson:"size,omitempty" db:"size,omitempty" json:"size,omitempty" yaml:"size,omitempty"`
@@ -57,15 +56,13 @@ type NpcCorporation struct {
 	SizeFactor                 *float64                          `bson:"sizeFactor,omitempty" db:"sizeFactor,omitempty" json:"sizeFactor,omitempty" yaml:"sizeFactor,omitempty"`
 	SolarSystemID              *int32                            `bson:"solarSystemID,omitempty" db:"solarSystemID,omitempty" json:"solarSystemID,omitempty" yaml:"solarSystemID,omitempty"`
 	SecondaryActivityID        *int32                            `bson:"secondaryActivityID,omitempty" db:"secondaryActivityID,omitempty" json:"secondaryActivityID,omitempty" yaml:"secondaryActivityID,omitempty"`
-	Url                        *string                           `bson:"url,omitempty" db:"url,omitempty" json:"url,omitempty" yaml:"url,omitempty"`
 	ExchangeRates              map[int32]float64                 `bson:"exchangeRates,omitempty" db:"exchangeRates,omitempty" json:"exchangeRates,omitempty" yaml:"exchangeRates,omitempty"`
 }
-type NpcCorporationDescriptionID struct {
+type NpcCorporationDescription struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
 	Fr *string `bson:"fr,omitempty" db:"fr,omitempty" json:"fr,omitempty" yaml:"fr,omitempty"`
-	It *string `bson:"it,omitempty" db:"it,omitempty" json:"it,omitempty" yaml:"it,omitempty"`
 	Ja *string `bson:"ja,omitempty" db:"ja,omitempty" json:"ja,omitempty" yaml:"ja,omitempty"`
 	Ko *string `bson:"ko,omitempty" db:"ko,omitempty" json:"ko,omitempty" yaml:"ko,omitempty"`
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`
@@ -76,12 +73,11 @@ type NpcCorporationDivisions struct {
 	LeaderID       *int32 `bson:"leaderID,omitempty" db:"leaderID,omitempty" json:"leaderID,omitempty" yaml:"leaderID,omitempty"`
 	Size           *int32 `bson:"size,omitempty" db:"size,omitempty" json:"size,omitempty" yaml:"size,omitempty"`
 }
-type NpcCorporationNameID struct {
+type NpcCorporationName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`
 	Fr *string `bson:"fr,omitempty" db:"fr,omitempty" json:"fr,omitempty" yaml:"fr,omitempty"`
-	It *string `bson:"it,omitempty" db:"it,omitempty" json:"it,omitempty" yaml:"it,omitempty"`
 	Ja *string `bson:"ja,omitempty" db:"ja,omitempty" json:"ja,omitempty" yaml:"ja,omitempty"`
 	Ko *string `bson:"ko,omitempty" db:"ko,omitempty" json:"ko,omitempty" yaml:"ko,omitempty"`
 	Ru *string `bson:"ru,omitempty" db:"ru,omitempty" json:"ru,omitempty" yaml:"ru,omitempty"`

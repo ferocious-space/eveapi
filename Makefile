@@ -4,50 +4,25 @@ update:
 	go get -v -u ./...
 
 Setup:
-	go get -d github.com/go-swagger/go-swagger/cmd/swagger
-	go install github.com/go-swagger/go-swagger/cmd/swagger
+	go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest
 	go mod tidy
+ESI_COMPAT_DATE ?= $(shell curl -sSL https://esi.evetech.net/meta/compatibility-dates | \
+	sed -n 's/.*"compatibility_dates": *\[[^"]*"\([0-9-]*\)".*/\1/p')
+
 Downloads:
-	curl -sSL https://esi.evetech.net/_latest/swagger.json -o esi.json
-	curl -sSL https://esi.evetech.net/swagger.json -o meta.json
-	-swagger mixin -q esi.json meta.json -o swagger.json
+	@echo "using ESI compatibility date: $(ESI_COMPAT_DATE)"
+	curl -sSL -H "X-Compatibility-Date: $(ESI_COMPAT_DATE)" \
+		https://esi.evetech.net/meta/openapi.json -o openapi.json
+	rm -rf models esi/esi.gen.go esi/compat.gen.go
+	mkdir -p esi
+	go run scripts/normalize.go openapi.json esi-openapi.json esi/compat.gen.go
+GOBIN := $(shell go env GOBIN)
+ifeq ($(GOBIN),)
+GOBIN := $(shell go env GOPATH)/bin
+endif
+
 Generate:
-	swagger generate client -f swagger.json -c esi -m models --default-scheme=https --with-enum-ci --skip-validation \
-	--tags "Alliance" \
-	--tags "Assets" \
-	--tags "Bookmarks" \
-	--tags "Calendar" \
-	--tags "Character" \
-	--tags "Clones" \
-	--tags "Contacts" \
-	--tags "Contracts" \
-	--tags "Corporation" \
-	--tags "Dogma" \
-	--tags "Faction Warfare" \
-	--tags "Fittings" \
-	--tags "Fleets" \
-	--tags "Incursions" \
-	--tags "Industry" \
-	--tags "Insurance" \
-	--tags "Killmails" \
-	--tags "Location" \
-	--tags "Loyalty" \
-	--tags "Mail" \
-	--tags "Market" \
-	--tags "Opportunities" \
-	--tags "Planetary Interaction" \
-	--tags "Routes" \
-	--tags "Search" \
-	--tags "Skills" \
-	--tags "Sovereignty" \
-	--tags "Status" \
-	--tags "Universe" \
-	--tags "User Interface" \
-	--tags "Wallet" \
-	--tags "Meta" \
-	--tags "Wars"
-	go get -u -d ./esi/...
-	go get -u -d ./models/...
+	$(GOBIN)/oapi-codegen -generate types,client -package esi -o esi/esi.gen.go esi-openapi.json
 	go run scripts/generator.go scripts/sde.go
 	go mod tidy
 

@@ -41,13 +41,8 @@ type BlueprintActivitiesCopying struct {
 	Time      *int64                                `bson:"time,omitempty" db:"time,omitempty" json:"time,omitempty" yaml:"time,omitempty"`
 	Materials []BlueprintActivitiesCopyingMaterials `bson:"materials,omitempty" db:"materials,omitempty" json:"materials,omitempty" yaml:"materials,omitempty"`
 	Skills    []BlueprintActivitiesCopyingSkills    `bson:"skills,omitempty" db:"skills,omitempty" json:"skills,omitempty" yaml:"skills,omitempty"`
-	Products  []BlueprintActivitiesCopyingProducts  `bson:"products,omitempty" db:"products,omitempty" json:"products,omitempty" yaml:"products,omitempty"`
 }
 type BlueprintActivitiesCopyingMaterials struct {
-	Quantity *int32 `bson:"quantity,omitempty" db:"quantity,omitempty" json:"quantity,omitempty" yaml:"quantity,omitempty"`
-	TypeID   *int32 `bson:"typeID,omitempty" db:"typeID,omitempty" json:"typeID,omitempty" yaml:"typeID,omitempty"`
-}
-type BlueprintActivitiesCopyingProducts struct {
 	Quantity *int32 `bson:"quantity,omitempty" db:"quantity,omitempty" json:"quantity,omitempty" yaml:"quantity,omitempty"`
 	TypeID   *int32 `bson:"typeID,omitempty" db:"typeID,omitempty" json:"typeID,omitempty" yaml:"typeID,omitempty"`
 }
@@ -114,13 +109,11 @@ type BlueprintActivitiesResearchMaterial struct {
 	Time      *int64                                         `bson:"time,omitempty" db:"time,omitempty" json:"time,omitempty" yaml:"time,omitempty"`
 	Materials []BlueprintActivitiesResearchMaterialMaterials `bson:"materials,omitempty" db:"materials,omitempty" json:"materials,omitempty" yaml:"materials,omitempty"`
 	Skills    []BlueprintActivitiesResearchMaterialSkills    `bson:"skills,omitempty" db:"skills,omitempty" json:"skills,omitempty" yaml:"skills,omitempty"`
-	Products  []BlueprintActivitiesResearchMaterialProducts  `bson:"products,omitempty" db:"products,omitempty" json:"products,omitempty" yaml:"products,omitempty"`
 }
 type BlueprintActivitiesResearchMaterialMaterials struct {
 	Quantity *int32 `bson:"quantity,omitempty" db:"quantity,omitempty" json:"quantity,omitempty" yaml:"quantity,omitempty"`
 	TypeID   *int32 `bson:"typeID,omitempty" db:"typeID,omitempty" json:"typeID,omitempty" yaml:"typeID,omitempty"`
 }
-type BlueprintActivitiesResearchMaterialProducts struct{}
 type BlueprintActivitiesResearchMaterialSkills struct {
 	Level  *int32 `bson:"level,omitempty" db:"level,omitempty" json:"level,omitempty" yaml:"level,omitempty"`
 	TypeID *int32 `bson:"typeID,omitempty" db:"typeID,omitempty" json:"typeID,omitempty" yaml:"typeID,omitempty"`
@@ -129,13 +122,11 @@ type BlueprintActivitiesResearchTime struct {
 	Time      *int64                                     `bson:"time,omitempty" db:"time,omitempty" json:"time,omitempty" yaml:"time,omitempty"`
 	Materials []BlueprintActivitiesResearchTimeMaterials `bson:"materials,omitempty" db:"materials,omitempty" json:"materials,omitempty" yaml:"materials,omitempty"`
 	Skills    []BlueprintActivitiesResearchTimeSkills    `bson:"skills,omitempty" db:"skills,omitempty" json:"skills,omitempty" yaml:"skills,omitempty"`
-	Products  []BlueprintActivitiesResearchTimeProducts  `bson:"products,omitempty" db:"products,omitempty" json:"products,omitempty" yaml:"products,omitempty"`
 }
 type BlueprintActivitiesResearchTimeMaterials struct {
 	Quantity *int32 `bson:"quantity,omitempty" db:"quantity,omitempty" json:"quantity,omitempty" yaml:"quantity,omitempty"`
 	TypeID   *int32 `bson:"typeID,omitempty" db:"typeID,omitempty" json:"typeID,omitempty" yaml:"typeID,omitempty"`
 }
-type BlueprintActivitiesResearchTimeProducts struct{}
 type BlueprintActivitiesResearchTimeSkills struct {
 	Level  *int32 `bson:"level,omitempty" db:"level,omitempty" json:"level,omitempty" yaml:"level,omitempty"`
 	TypeID *int32 `bson:"typeID,omitempty" db:"typeID,omitempty" json:"typeID,omitempty" yaml:"typeID,omitempty"`

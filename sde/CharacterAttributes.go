@@ -25,13 +25,13 @@ func (x CharacterAttributeMap) Get(ID int32) *CharacterAttribute {
 }
 
 type CharacterAttribute struct {
-	Description      *string                   `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
-	IconID           *int32                    `bson:"iconID,omitempty" db:"iconID,omitempty" json:"iconID,omitempty" yaml:"iconID,omitempty"`
-	NameID           *CharacterAttributeNameID `bson:"nameID,omitempty" db:"nameID,omitempty" json:"nameID,omitempty" yaml:"nameID,omitempty"`
-	Notes            *string                   `bson:"notes,omitempty" db:"notes,omitempty" json:"notes,omitempty" yaml:"notes,omitempty"`
-	ShortDescription *string                   `bson:"shortDescription,omitempty" db:"shortDescription,omitempty" json:"shortDescription,omitempty" yaml:"shortDescription,omitempty"`
+	Description      *string                 `bson:"description,omitempty" db:"description,omitempty" json:"description,omitempty" yaml:"description,omitempty"`
+	IconID           *int32                  `bson:"iconID,omitempty" db:"iconID,omitempty" json:"iconID,omitempty" yaml:"iconID,omitempty"`
+	Name             *CharacterAttributeName `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
+	Notes            *string                 `bson:"notes,omitempty" db:"notes,omitempty" json:"notes,omitempty" yaml:"notes,omitempty"`
+	ShortDescription *string                 `bson:"shortDescription,omitempty" db:"shortDescription,omitempty" json:"shortDescription,omitempty" yaml:"shortDescription,omitempty"`
 }
-type CharacterAttributeNameID struct {
+type CharacterAttributeName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

@@ -25,9 +25,15 @@ func (x TypeMaterialMap) Get(ID int32) *TypeMaterial {
 }
 
 type TypeMaterial struct {
-	Materials []TypeMaterialMaterials `bson:"materials,omitempty" db:"materials,omitempty" json:"materials,omitempty" yaml:"materials,omitempty"`
+	Materials           []TypeMaterialMaterials           `bson:"materials,omitempty" db:"materials,omitempty" json:"materials,omitempty" yaml:"materials,omitempty"`
+	RandomizedMaterials []TypeMaterialRandomizedMaterials `bson:"randomizedMaterials,omitempty" db:"randomizedMaterials,omitempty" json:"randomizedMaterials,omitempty" yaml:"randomizedMaterials,omitempty"`
 }
 type TypeMaterialMaterials struct {
 	MaterialTypeID *int32 `bson:"materialTypeID,omitempty" db:"materialTypeID,omitempty" json:"materialTypeID,omitempty" yaml:"materialTypeID,omitempty"`
 	Quantity       *int32 `bson:"quantity,omitempty" db:"quantity,omitempty" json:"quantity,omitempty" yaml:"quantity,omitempty"`
+}
+type TypeMaterialRandomizedMaterials struct {
+	MaterialTypeID *int32 `bson:"materialTypeID,omitempty" db:"materialTypeID,omitempty" json:"materialTypeID,omitempty" yaml:"materialTypeID,omitempty"`
+	QuantityMax    *int32 `bson:"quantityMax,omitempty" db:"quantityMax,omitempty" json:"quantityMax,omitempty" yaml:"quantityMax,omitempty"`
+	QuantityMin    *int32 `bson:"quantityMin,omitempty" db:"quantityMin,omitempty" json:"quantityMin,omitempty" yaml:"quantityMin,omitempty"`
 }

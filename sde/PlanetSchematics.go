@@ -26,11 +26,11 @@ func (x PlanetSchematicMap) Get(ID int32) *PlanetSchematic {
 
 type PlanetSchematic struct {
 	CycleTime *int64                         `bson:"cycleTime,omitempty" db:"cycleTime,omitempty" json:"cycleTime,omitempty" yaml:"cycleTime,omitempty"`
-	NameID    *PlanetSchematicNameID         `bson:"nameID,omitempty" db:"nameID,omitempty" json:"nameID,omitempty" yaml:"nameID,omitempty"`
+	Name      *PlanetSchematicName           `bson:"name,omitempty" db:"name,omitempty" json:"name,omitempty" yaml:"name,omitempty"`
 	Pins      []int32                        `bson:"pins,omitempty" db:"pins,omitempty" json:"pins,omitempty" yaml:"pins,omitempty"`
 	Types     map[int32]PlanetSchematicTypes `bson:"types,omitempty" db:"types,omitempty" json:"types,omitempty" yaml:"types,omitempty"`
 }
-type PlanetSchematicNameID struct {
+type PlanetSchematicName struct {
 	De *string `bson:"de,omitempty" db:"de,omitempty" json:"de,omitempty" yaml:"de,omitempty"`
 	En *string `bson:"en,omitempty" db:"en,omitempty" json:"en,omitempty" yaml:"en,omitempty"`
 	Es *string `bson:"es,omitempty" db:"es,omitempty" json:"es,omitempty" yaml:"es,omitempty"`

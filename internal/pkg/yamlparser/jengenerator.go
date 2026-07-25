@@ -2,6 +2,7 @@ package yamlparser
 
 import (
 	"reflect"
+	"strconv"
 	"strings"
 	"time"
 
@@ -9,13 +10,30 @@ import (
 	"github.com/go-openapi/inflect"
 )
 
-func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[string]*Statement) {
+// uniqueName keeps a generated type name from colliding with one already
+// claimed by another file in the same package. Every generated file shares
+// package sde, but each is produced independently, so a nested type derived
+// from a field name (SkinrSlot + Name) can land on a name another file uses for
+// its top-level element (skinrSlotNames.yaml -> SkinrSlotName).
+func uniqueName(name string, reserved map[string]bool) string {
+	if !reserved[name] {
+		return name
+	}
+	for i := 2; ; i++ {
+		candidate := name + strconv.Itoa(i)
+		if !reserved[candidate] {
+			return candidate
+		}
+	}
+}
+
+func jenGenerator(in reflect.Type, typeName string, depth int, reserved map[string]bool) (*Statement, map[string]*Statement) {
 	extra := make(map[string]*Statement)
 	ref := in
 	t := Empty()
 	switch ref.Kind() {
 	case reflect.Ptr:
-		elem, x := jenGenerator(ref.Elem(), typeName, depth+1)
+		elem, x := jenGenerator(ref.Elem(), typeName, depth+1, reserved)
 		for k, v := range x {
 			extra[k] = v
 		}
@@ -41,7 +59,7 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 			isTimeStruct = true
 		}
 
-		key, _ := jenGenerator(ref.Key(), typeName, depth+1)
+		key, _ := jenGenerator(ref.Key(), typeName, depth+1, reserved)
 		if isStruct {
 			if isEmpty {
 				t.Add(Map(key).Struct())
@@ -53,7 +71,7 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 					if depth > 0 {
 						singularName = typeName
 					}
-					elem, x := jenGenerator(field, singularName, depth+1)
+					elem, x := jenGenerator(field, singularName, depth+1, reserved)
 					for k, v := range x {
 						extra[k] = v
 					}
@@ -66,7 +84,7 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 				}
 			}
 		} else {
-			elem, x := jenGenerator(field, typeName, depth+1)
+			elem, x := jenGenerator(field, typeName, depth+1, reserved)
 			for k, v := range x {
 				extra[k] = v
 			}
@@ -97,7 +115,7 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 		if depth > 0 {
 			singularName = typeName
 		}
-		elem, x := jenGenerator(field, singularName, depth+1)
+		elem, x := jenGenerator(field, singularName, depth+1, reserved)
 		for k, v := range x {
 			extra[k] = v
 		}
@@ -163,6 +181,7 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 						singularName = typeName + inflect.Singularize(fieldName)
 					}
 				}
+				singularName = uniqueName(singularName, reserved)
 
 				isEmpty := false
 				isStruct := false
@@ -194,7 +213,7 @@ func jenGenerator(in reflect.Type, typeName string, depth int) (*Statement, map[
 					"db":   content,
 				}
 
-				elem, x := jenGenerator(field.Type, singularName, depth+1)
+				elem, x := jenGenerator(field.Type, singularName, depth+1, reserved)
 				for k, v := range x {
 					extra[k] = v
 				}
